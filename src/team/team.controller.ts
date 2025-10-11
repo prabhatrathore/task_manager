@@ -10,7 +10,7 @@ export class TeamController {
   @Post()
   @UseGuards(AuthGuard('jwt'))
   async addTask(@Body() data: CreateTeamDto) {
-    return this.teamData.createTask(data);
+    return this.teamData.createTeam(data);
   }
 
   @Get()
