@@ -6,6 +6,7 @@ import { Team, TeamSchema } from './team.schema';
 
 @Module({
   imports: [
+    //
       MongooseModule.forFeature([{ name: Team.name, schema: TeamSchema }]),
     ],
   providers: [TeamService],
