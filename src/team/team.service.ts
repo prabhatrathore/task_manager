@@ -21,7 +21,7 @@ export class TeamService {
     const savedTeam = await team.save();
 
     // extract userId
-    let memberIds = data?.team_member?.map((a, b) => a?.id);
+    let memberIds = data?.team_member?.map((a, b) => a?.user_id);
     let users = await this.UserModel.find({ _id: { $in: memberIds } }).exec();
     // 5. Update each user with this team’s ID
     await Promise.all(

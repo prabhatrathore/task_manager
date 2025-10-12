@@ -5,10 +5,16 @@ export class CreateUserDto {
   name: string;
 
   @IsOptional()
-  @IsNumber()
+  // @IsNumber()
   teamId?: string;
 
   @IsOptional()
-  @IsNumber()
+  // @IsNumber()
   taskId?: string;
 }
+
+export class AssignTaskToUserDto {
+  @IsOptional()
+  taskId?: string;
+}
+
