@@ -6,10 +6,19 @@ export type TaskDocument = Task & Document;
 
 @Schema({ timestamps: true })
 export class Task {
+  // @Prop({ required: false })
+  // _id: string;
+  
   @Prop({ required: true })
   name: string;
+
+  @Prop({ required: true })
   description: string;
+
+  @Prop({ required: true })
   due_date: string;
+
+  @Prop({ required: true })
   status: string;
 
   @Prop({ type: [mongoose.Schema.Types.Mixed], required: false }) // Optional array of mixed (JSON-like) objects

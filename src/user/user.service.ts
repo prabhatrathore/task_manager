@@ -16,16 +16,19 @@ export class UserService {
   ) {}
 
   async createUser(data: Partial<User>): Promise<User> {
-    //check exist
-    let findUser = await this.UserModel?.findOne({ name: data?.name }).exec();
-    console.log(findUser, 'findddddd');
-    if (findUser && findUser?._id) {
-      throw new BadRequestException('User already exist');
-    }
-    // return {name:""};
-    const obj = new this.UserModel(data);
+    try {
+      //check exist
+      let findUser = await this.UserModel?.findOne({ name: data?.name }).exec();
+      console.log(findUser, 'findddddd');
+      if (findUser && findUser?._id) {
+        throw new BadRequestException('User already exist');
+      }
+      const obj = new this.UserModel(data);
 
-    return obj.save();
+      return obj.save();
+    } catch (error) {
+      throw new BadRequestException(error.message || 'Failed to update user');
+    }
   }
 
   async updateUser(
@@ -45,14 +48,19 @@ export class UserService {
       if (!findUserInTask) {
         temp?.push({ user_id: id });
       }
-      console.log(temp,"teeeeee",findUserInTask,'findUserInTaskfindUserInTask')
+      // console.log(
+      //   temp,
+      //   'teeeeee',
+      //   findUserInTask,
+      //   'findUserInTaskfindUserInTask',
+      // );
       await this.TaskModel?.findOneAndUpdate(
         { _id: findTask?._id },
         { assignee: temp },
       ).exec();
       //findUser
       let dbUserObj = await this.UserModel?.findOne({ _id: id }).exec();
-      
+
       let userObj = await this.UserModel?.findOneAndUpdate(
         { _id: id },
         { taskId: updateData?.taskId },
@@ -70,7 +78,8 @@ export class UserService {
         }).exec();
         if (taskObj) {
           let filterdata = taskObj?.assignee?.filter((a) => a?.user_id != id);
-          console.log(filterdata, 'filterdatafilterdata');
+          // console.log(filterdata, 'filterdatafilterdata');
+          
           await this.TaskModel?.findOneAndUpdate(
             { _id: dbUserObj?.taskId },
             { assignee: filterdata },
